@@ -1,0 +1,22 @@
+# Coffee & Snaps — event gallery
+#
+# To add an event:
+#   1. Put its photos in a new folder:  images/gallery/<folder>/
+#      (.jpg .jpeg .png .webp .gif — convert iPhone .heic photos to .jpg first;
+#       resizing to ~2000px on the long side keeps the page fast)
+#   2. Add an entry under `events:` below. Only `title` and `folder` are required.
+#      Every image in the folder is shown automatically, sorted by file name.
+#   3. Commit and push.
+#
+# Events are shown newest first (by `date`). An event whose folder has no
+# photos yet is not shown.
+
+events:
+  # - title: "Lab Retreat 2026"
+  #   folder: lab-retreat-2026        # -> images/gallery/lab-retreat-2026/
+  #   date: 2026-11-21
+  #   location: "Singapore"
+  #   description: "A day out with the team."
+  #   captions:                       # optional, keyed by file name
+  #     01-hike.jpg: "Morning hike"
+  #     02-group.jpg: "Team photo"

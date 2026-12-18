@@ -1,0 +1,229 @@
+---
+permalink: /coffee-snaps/
+title: "Coffee & Snaps"
+author_profile: true
+---
+{% comment %}
+  Event photo gallery. Events and captions live in _data/gallery.yml;
+  photos live in images/gallery/<folder>/ and are picked up automatically.
+{% endcomment %}
+{% include base_path %}
+{% assign exts = ".jpg|.jpeg|.png|.webp|.gif" | split: "|" %}
+{% assign events = site.data.gallery.events | default: "" %}
+{% if events != "" %}{% assign events = events | sort: "date", "first" | reverse %}{% endif %}
+{% assign shown = 0 %}
+
+<style>
+.snaps-intro { color: #666; font-style: italic; margin-bottom: 1.2em; }
+
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.5em; }
+.gallery-filters[hidden] { display: none; }
+.gallery-filters button {
+  font: inherit; font-size: 0.8em; padding: 5px 14px; border-radius: 999px;
+  border: 1px solid #ccc; background: #fff; color: #444; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.gallery-filters button:hover { border-color: #888; }
+.gallery-filters button[aria-pressed="true"] { background: #333; border-color: #333; color: #fff; }
+
+.gallery-event { margin-bottom: 2.5em; }
+.gallery-event[hidden] { display: none; }
+.gallery-event__title { margin: 0 0 .15em; border: 0; padding: 0; }
+.gallery-event__meta { margin: 0 0 .4em; font-size: .8em; color: #888; }
+.gallery-event__desc { margin: 0 0 .9em; font-size: .9em; color: #555; }
+
+.gallery-grid { columns: 3 200px; column-gap: 12px; }
+.gallery-item {
+  display: block; /* override theme's flex figure */
+  position: relative; margin: 0 0 12px; break-inside: avoid;
+  overflow: hidden; border-radius: 6px; background: #f2f2f2;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+.gallery-item a { display: block; width: 100%; cursor: zoom-in; }
+.gallery-item img {
+  display: block; width: 100%; max-width: none; height: auto; margin: 0;
+  transition: transform .35s ease, filter .35s ease;
+}
+.gallery-item:hover img { transform: scale(1.04); filter: brightness(.9); }
+.gallery-item figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 7px;
+  font-size: .75em; line-height: 1.3; color: #fff; pointer-events: none;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+  opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s;
+}
+.gallery-item:hover figcaption, .gallery-item:focus-within figcaption { opacity: 1; transform: none; }
+@media (hover: none) { .gallery-item figcaption { opacity: 1; transform: none; } }
+
+.gallery-empty {
+  text-align: center; padding: 3em 1em; color: #888;
+  border: 1px dashed #ccc; border-radius: 8px;
+}
+.gallery-empty i { font-size: 2em; display: block; margin-bottom: .4em; color: #bbb; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; background: rgba(10,10,10,.93);
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 92vw; max-height: 80vh; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 30px rgba(0,0,0,.5); }
+.lightbox__caption { color: #ddd; font-size: .85em; margin-top: 12px; text-align: center; max-width: 80vw; }
+.lightbox__count { color: #888; font-size: .75em; margin-top: 4px; }
+.lightbox button {
+  position: absolute; background: rgba(255,255,255,.08); border: 0; color: #fff;
+  cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 1.3em;
+  display: flex; align-items: center; justify-content: center; transition: background .15s;
+}
+.lightbox button:hover { background: rgba(255,255,255,.2); }
+.lightbox__close { top: 16px; right: 16px; }
+.lightbox__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox__prev[hidden], .lightbox__next[hidden] { display: none; }
+
+.snaps-quotes { margin-top: 3em; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.snaps-quotes blockquote { margin: 0; padding: 10px 14px; font-size: .8em; border-left: 3px solid #ccc; background: #fafafa; color: #555; }
+.snaps-quotes cite { display: block; margin-top: 4px; font-style: normal; color: #999; }
+</style>
+
+<p class="snaps-intro">Moments from events, travels, and the coffee breaks in between.</p>
+
+<div class="gallery-filters" id="gallery-filters" role="toolbar" aria-label="Filter by event" hidden></div>
+
+{% if events != "" %}
+{% for event in events %}
+  {% if event.folder == nil or event.folder == "" %}{% continue %}{% endif %}
+  {% assign prefix = "/images/gallery/" | append: event.folder | append: "/" %}
+  {% assign files = site.static_files | where_exp: "f", "f.path contains prefix" | sort: "name" %}
+  {% assign photos = "" | split: "" %}
+  {% for f in files %}
+    {% assign ext = f.extname | downcase %}
+    {% if exts contains ext %}{% assign photos = photos | push: f %}{% endif %}
+  {% endfor %}
+  {% if photos.size == 0 %}{% continue %}{% endif %}
+  {% assign shown = shown | plus: 1 %}
+<section class="gallery-event" id="event-{{ event.folder | slugify }}" data-event="{{ event.title | escape }}">
+  <h2 class="gallery-event__title">{{ event.title }}</h2>
+  <p class="gallery-event__meta">
+    {% if event.date %}<i class="far fa-calendar" aria-hidden="true"></i> {{ event.date | date: "%B %-d, %Y" }}{% endif %}
+    {% if event.location %}&nbsp;·&nbsp; <i class="fas fa-location-dot" aria-hidden="true"></i> {{ event.location }}{% endif %}
+    &nbsp;·&nbsp; {{ photos.size }} photo{% if photos.size != 1 %}s{% endif %}
+  </p>
+  {% if event.description %}<p class="gallery-event__desc">{{ event.description }}</p>{% endif %}
+  <div class="gallery-grid">
+    {% for f in photos %}
+      {% assign caption = "" %}
+      {% if event.captions %}{% assign caption = event.captions[f.name] | default: "" %}{% endif %}
+    <figure class="gallery-item">
+      <a href="{{ base_path }}{{ f.path }}" data-caption="{{ caption | escape }}">
+        <img src="{{ base_path }}{{ f.path }}" alt="{% if caption != '' %}{{ caption | escape }}{% else %}{{ event.title | escape }} photo {{ forloop.index }}{% endif %}" loading="lazy" decoding="async">
+      </a>
+      {% if caption != "" %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endif %}
+
+{% if shown == 0 %}
+<div class="gallery-empty">
+  <i class="fas fa-camera-retro" aria-hidden="true"></i>
+  Photos coming soon.
+</div>
+{% endif %}
+
+<div class="snaps-quotes">
+  <blockquote>“Look deep into nature, and then you will understand everything better.”<cite>Albert Einstein</cite></blockquote>
+  <blockquote>“Not all those who wander are lost.”<cite>J.R.R. Tolkien</cite></blockquote>
+  <blockquote>“The world is big and I want to have a good look at it before it gets dark.”<cite>John Muir</cite></blockquote>
+  <blockquote>“Coffee is a language in itself.”<cite>Jackie Chan</cite></blockquote>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+  <button type="button" class="lightbox__prev" aria-label="Previous photo">&#8249;</button>
+  <img alt="">
+  <div class="lightbox__caption"></div>
+  <div class="lightbox__count"></div>
+  <button type="button" class="lightbox__next" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script>
+(function () {
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.gallery-event'));
+
+  /* ---- event filter chips (only when there is more than one event) ---- */
+  var bar = document.getElementById('gallery-filters');
+  if (sections.length > 1) {
+    var names = ['All'].concat(sections.map(function (s) { return s.getAttribute('data-event'); }));
+    names.forEach(function (name, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = name;
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(bar.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+        sections.forEach(function (s, j) { s.hidden = i !== 0 && j !== i - 1; });
+      });
+      bar.appendChild(b);
+    });
+    bar.hidden = false;
+  }
+
+  /* ---- lightbox ---- */
+  var box = document.getElementById('lightbox');
+  var img = box.querySelector('img');
+  var cap = box.querySelector('.lightbox__caption');
+  var count = box.querySelector('.lightbox__count');
+  var prev = box.querySelector('.lightbox__prev');
+  var next = box.querySelector('.lightbox__next');
+  var group = [], idx = 0, lastFocus = null;
+
+  function show(i) {
+    idx = (i + group.length) % group.length;
+    var a = group[idx];
+    img.src = a.getAttribute('href');
+    img.alt = a.querySelector('img').alt;
+    cap.textContent = a.getAttribute('data-caption') || '';
+    count.textContent = group.length > 1 ? (idx + 1) + ' / ' + group.length : '';
+    prev.hidden = next.hidden = group.length < 2;
+  }
+  function open(a) {
+    group = Array.prototype.slice.call(a.closest('.gallery-grid').querySelectorAll('a'));
+    lastFocus = a;
+    show(group.indexOf(a));
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    box.querySelector('.lightbox__close').focus();
+  }
+  function close() {
+    box.hidden = true;
+    img.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('.gallery-item a').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(a); });
+  });
+  box.querySelector('.lightbox__close').addEventListener('click', close);
+  prev.addEventListener('click', function () { show(idx - 1); });
+  next.addEventListener('click', function () { show(idx + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+
+  /* simple swipe on touch screens */
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 === null || group.length < 2) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
+</script>
