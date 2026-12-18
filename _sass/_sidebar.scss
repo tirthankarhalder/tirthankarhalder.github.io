@@ -243,6 +243,15 @@
     white-space: nowrap;
   }
 
+  /* let long biographic entries (e.g. address) wrap with a hanging indent */
+  li.author__desktop {
+    white-space: normal;
+    line-height: 1.4;
+    margin-bottom: 5px;
+    padding-left: 1.4em;
+    text-indent: -1.4em;
+  }
+
   a {
     display: block;
     margin-bottom: 5px;
