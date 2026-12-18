@@ -9,7 +9,9 @@ sidebar:
   - sidebar-custom
 ---
 
-I was a MS(Research) scholar at [IIT Kharagpur](https://www.iitkgp.ac.in/), India under the supervision of Prof. [Sandip Chakraborty](https://cse.iitkgp.ac.in/~sandipc/) and Prof. [Debarati Sen](https://sites.google.com/view/debarati-sen). The people whom I love most [Ubiquitous Networked Systems Lab (UbiNet)](https://cse.iitkgp.ac.in/resgrp/ubinet/) Research Group. I was interested in the fields of sensing, HCI, and UAV but now want to explore more.
+I am currently a Research Associate in the Embodied AI project at [CNRS@CREATE](https://www.cnrsatcreate.cnrs.fr/), Singapore, working under the supervision of Prof. [Archan Misra](https://faculty.smu.edu.sg/profile/archan-misra-461) and Dr. Vigneshwaran Subbaraju. My research focuses on the intersection of human-robot collaboration, embodied intelligence, and XR-based robot teleoperation.
+
+Before this, I was a MS(Research) scholar at [IIT Kharagpur](https://www.iitkgp.ac.in/), India under the supervision of Prof. [Sandip Chakraborty](https://cse.iitkgp.ac.in/~sandipc/) and Prof. [Debarati Sen](https://sites.google.com/view/debarati-sen). The people whom I love most [Ubiquitous Networked Systems Lab (UbiNet)](https://cse.iitkgp.ac.in/resgrp/ubinet/) Research Group. I was interested in the fields of sensing, HCI, and UAV but now want to explore more.
 
 Things I love to play with 
 ======
@@ -47,6 +49,16 @@ Education
 
 Experience
 ======
+
+<p style="margin-bottom: 0.5em; margin-top: 1em;">
+  <a href="https://www.cnrsatcreate.cnrs.fr/"><strong>CNRS@CREATE, Singapore</strong></a>
+  <span style="float: right;">July 2026 – Present</span>
+</p>
+<p style="margin-bottom: 0em; margin-top: 0.2em; color: #555;">
+  Research Associate, Embodied AI
+  <span style="float: right;">Human-Robot Collaboration, XR Teleoperation</span>
+</p>
+<hr/>
 
 <p style="margin-bottom: 0.5em; margin-top: 1em;">
   <a href="https://sric.iitkgp.ac.in/"><strong>Sponsored Research & Industrial Consultancy (SRIC), IIT Kharagpur</strong></a>
