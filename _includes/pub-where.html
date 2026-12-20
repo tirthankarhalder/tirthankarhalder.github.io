@@ -1,0 +1,5 @@
+{% comment %}
+  One-line "where/status" text for a publication.
+  Usage: {% include pub-where.html pub=post %}
+  Uses pub.status: published (default) | accepted | submitted | filed
+{% endcomment %}{% assign p = include.pub %}{% assign year = p.date | date: "%Y" %}{% case p.status %}{% when "submitted" %}<span class="pub__status pub__status--review">Under review at</span> <i>{{ p.venue }}</i>{% when "accepted" %}<span class="pub__status pub__status--accepted">Accepted in</span> <i>{{ p.venue }}</i>, {{ year }}{% when "filed" %}<span class="pub__status pub__status--filed">Patent filed</span>, <i>{{ p.venue }}</i>{% if p.number %}, No. {{ p.number }}{% endif %}, {{ year }}{% else %}<span class="pub__status pub__status--published">{{ p.venue_label | default: "Published in" }}</span> <i>{{ p.venue }}</i>{% if p.details %}, {{ p.details }}{% endif %}{% unless p.hide_year %}, {{ year }}{% endunless %}{% endcase %}
