@@ -72,8 +72,7 @@ Experience
   <span style="float: right;">October 2023 – May 2026</span>
 </p>
 <p style="margin-bottom: 0em; margin-top: 0.2em; color: #555;">
-  Junior Research Assistant
-  <span style="float: right;">mmWave Sensing, Cyber Physical System</span>
+  Junior Research Assistant (Sensing, CPS)
 </p>
 <hr/>
 
