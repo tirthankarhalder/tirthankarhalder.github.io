@@ -1,0 +1,121 @@
+/* ==========================================================================
+   CARDS — shared look for the Publications page and the home (About) page.
+   Everything is scoped under .cards so it wins over .page__content rules.
+   ========================================================================== */
+
+.cards {
+
+  /* ---- section headings (years on Publications, sections on Home) ---- */
+  .section-title,
+  .pubs__year-title {
+    font-size: 1.15em;
+    margin: 1.4em 0 .4em;
+    padding-bottom: .3em;
+    border-bottom: 1px solid #eee;
+    scroll-margin-top: 4em;
+  }
+  .section-sub {
+    font-size: .72em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: #999; margin: 1.2em 0 .2em;
+  }
+
+  /* ---- Publications toolbar ---- */
+  .pubs__intro { margin-bottom: .9em; }
+  .pubs__filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 .7em; }
+  .pubs__filters[hidden] { display: none; }
+  .pubs__filter {
+    font: inherit; font-size: .72em; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+    border: 1px solid #ddd; background: #fff; color: #444; cursor: pointer; transition: all .15s;
+    &:hover { border-color: #999; }
+    &[aria-pressed="true"] { background: #333; border-color: #333; color: #fff; }
+  }
+  .pubs__count { font-weight: 400; opacity: .7; margin-left: 2px; }
+  .pubs__years {
+    display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 1.6em; font-size: .72em; font-weight: 600;
+    a { color: #777; text-decoration: none; &:hover { color: #222; text-decoration: underline; } }
+  }
+  .pubs__year[hidden] { display: none; }
+
+  /* ---- card ---- */
+  .pub { display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #eee; }
+  .pub[hidden] { display: none; }
+  .pub:last-child { border-bottom: 0; }
+
+  .pub__thumb {
+    flex: 0 0 170px; height: 125px; border: 1px solid #e6e6e6; border-radius: 4px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; background: #fafafa;
+    img { width: 100%; height: 100%; object-fit: cover; display: block; margin: 0; }
+  }
+  a.pub__thumb, a.pub__thumb:hover { text-decoration: none; }
+  .pub__thumb--empty {
+    flex-direction: column; gap: 8px; color: #aab; text-decoration: none;
+    background: linear-gradient(135deg, #f7f8fa, #eef0f4);
+    i { font-size: 1.7em; }
+    span {
+      font-size: .62em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      color: #889; text-align: center; padding: 0 8px; line-height: 1.3;
+    }
+  }
+
+  .pub__body { flex: 1; min-width: 0; }
+  .pub__labels { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .66em; margin-bottom: 4px; }
+  .pub__venue { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: #333; }
+  .pub__kind { padding: 1px 6px; border: 1px solid; border-radius: 3px; font-weight: 600; }
+  .pub__kind--journal    { color: #1f6f8b; border-color: #1f6f8b; }
+  .pub__kind--conference { color: #5b4bb7; border-color: #5b4bb7; }
+  .pub__kind--patent     { color: #b5651d; border-color: #b5651d; }
+  .pub__kind--poster, .pub__kind--other { color: #2e7d32; border-color: #2e7d32; }
+  .pub__kind--education  { color: #1f6f8b; border-color: #1f6f8b; }
+  .pub__kind--research   { color: #5b4bb7; border-color: #5b4bb7; }
+  .pub__kind--internship { color: #2e7d32; border-color: #2e7d32; }
+  .pub__kind--award      { color: #b5651d; border-color: #b5651d; }
+  .pub__kind--now        { color: #fff; background: #2e7d32; border-color: #2e7d32; }
+  .pub__rank { padding: 1px 6px; border-radius: 3px; font-weight: 700; background: #fff3cd; color: #8a6d00; }
+  .pub__id { margin-left: auto; color: #aaa; font-family: monospace; font-size: 1.1em; }
+
+  .pub__title {
+    font-size: .98em; line-height: 1.35; margin: 0 0 .35em; padding: 0; border: 0;
+    a { color: #222; text-decoration: none; &:hover { text-decoration: underline; } }
+  }
+  .pub__authors { font-size: .76em; margin: 0 0 .25em; color: #444; }
+  .pub__note { color: #999; }
+  .pub__where { font-size: .74em; margin: 0 0 .45em; color: #666; }
+  .pub__text { font-size: .76em; margin: 0 0 .3em; color: #555; line-height: 1.5; }
+  .pub__status { font-weight: 700; font-style: normal; }
+  .pub__status--published, .pub__status--accepted { color: #2e7d32; }
+  .pub__status--review { color: #b26a00; }
+  .pub__status--filed  { color: #b5651d; }
+
+  .pub__links {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; font-size: .74em;
+    li { margin: 0; font-size: 1em; }
+    i { margin-right: 4px; }
+  }
+  .pub__links a, .pub__bib-toggle {
+    color: #2a8ab7; text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+    &:hover { text-decoration: underline; }
+  }
+  .pub__bib {
+    position: relative; margin-top: .6em;
+    pre { margin: 0; font-size: .68em; background: #f6f8fa; border: 1px solid #e5e7eb; border-radius: 4px; padding: 10px 12px; overflow-x: auto; }
+  }
+  .pub__bib-copy {
+    position: absolute; top: 6px; right: 6px; font: inherit; font-size: .66em; padding: 2px 8px;
+    border: 1px solid #ddd; border-radius: 3px; background: #fff; color: #555; cursor: pointer;
+    i { margin-right: 4px; }
+  }
+
+  /* compact card: smaller square tile (home page lists) */
+  .pub--compact {
+    gap: 14px; padding: 10px 0; border-bottom: 0;
+    .pub__thumb { flex: 0 0 52px; height: 52px; }
+    .pub__thumb--empty i { font-size: 1.3em; }
+    .pub__title { font-size: .9em; margin-bottom: .15em; }
+    .pub__text { margin: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .pub:not(.pub--compact) { flex-direction: column; gap: 10px; }
+    .pub:not(.pub--compact) .pub__thumb { flex: none; width: 100%; height: 140px; }
+  }
+}
