@@ -91,16 +91,9 @@ author_profile: true
   </div>
 
   <nav class="pubs__years" aria-label="Jump to year">
-    {% if under_review.size > 0 %}<a href="#y-review">Under review</a>{% endif %}
     {% for g in by_year %}<a href="#y-{{ g.name }}">{{ g.name }}</a>{% endfor %}
+    {% if under_review.size > 0 %}<a href="#y-review">Under review</a>{% endif %}
   </nav>
-
-  {% if under_review.size > 0 %}
-  <section class="pubs__year" aria-labelledby="y-review">
-    <h2 class="pubs__year-title" id="y-review">Under review</h2>
-    {% for p in under_review %}{% include pub-card.html pub=p all=pubs %}{% endfor %}
-  </section>
-  {% endif %}
 
   {% for g in by_year %}
   <section class="pubs__year" aria-labelledby="y-{{ g.name }}">
@@ -108,6 +101,13 @@ author_profile: true
     {% for p in g.items %}{% include pub-card.html pub=p all=pubs %}{% endfor %}
   </section>
   {% endfor %}
+
+  {% if under_review.size > 0 %}
+  <section class="pubs__year" aria-labelledby="y-review">
+    <h2 class="pubs__year-title" id="y-review">Under review</h2>
+    {% for p in under_review %}{% include pub-card.html pub=p all=pubs %}{% endfor %}
+  </section>
+  {% endif %}
 </div>
 
 <script>
