@@ -9,12 +9,17 @@ sidebar:
   - sidebar-custom
 ---
 
-I am currently a Research Associate in the Embodied AI project at [CNRS@CREATE](https://www.cnrsatcreate.cnrs.fr/), Singapore, working under the supervision of Prof. [Archan Misra](https://faculty.smu.edu.sg/profile/archan-misra-461) and Dr. Vigneshwaran Subbaraju. My research focuses on the intersection of human-robot collaboration, embodied intelligence, and XR-based robot teleoperation.
+I am currently a Research Associate in the Embodied AI project at [CNRS@CREATE](https://www.cnrsatcreate.cnrs.fr/), Singapore, working under the supervision of Prof. [Archan Misra](https://sites.google.com/view/archan-misra) and Dr. [Vigneshwaran Subbaraju](https://www.linkedin.com/in/vigneshwaran-subbaraju-7568823/). My research focuses on the intersection of human-robot collaboration, embodied intelligence, and XR-based robot teleoperation.
 
-Before this, I was a MS(Research) scholar at [IIT Kharagpur](https://www.iitkgp.ac.in/), India under the supervision of Prof. [Sandip Chakraborty](https://cse.iitkgp.ac.in/~sandipc/) and Prof. [Debarati Sen](https://sites.google.com/view/debarati-sen). The people whom I love most [Ubiquitous Networked Systems Lab (UbiNet)](https://cse.iitkgp.ac.in/resgrp/ubinet/) Research Group. I was interested in the fields of sensing, HCI, and UAV but now want to explore more.
+Before this, I was a MS(Research) scholar at [IIT Kharagpur](https://www.iitkgp.ac.in/), India under the supervision of Prof. [Sandip Chakraborty](https://cse.iitkgp.ac.in/~sandipc/) and Prof. [Debarati Sen](https://sites.google.com/view/debarati-sen). The people whom I love most [Ubiquitous Networked Systems Lab (UbiNet)](https://cse.iitkgp.ac.in/resgrp/ubinet/) Research Group.
 
 Things I love to play with 
 ======
+1. OpenArm 2.0 robot arm with a specialized gripper for human-robot collaboration.
+1. VR (Meta Quest 3) for robot teleoperation and human demonstration capture.
+1. NVIDIA Isaac Sim / Isaac Lab, ROS 2 and PyTorch for simulation, data collection and vision-language-action (VLA) models.
+
+### Hands-on previous experience
 1. I have used mmWave and acoustic FMCW sensors for 3D reconstruction, localization, tracking and activity recognition of humans under indoor environments.
 1. UAV/UGV system design using Pixhawk 6X flight controller, with robust interfacing of application-oriented subsystems for sensing, perception, navigation, and may be mission-specific autonomy.
 
@@ -34,6 +39,7 @@ Education
 </p>
 <hr/>
 
+<!-- Haldia Institute of Technology (hidden for now)
 <p style="margin-bottom: 0.5em; margin-top: 1em;">
   <a href="https://hithaldia.ac.in/"><strong>Haldia Institute of Technology, West Bengal</strong></a>
   <span style="float: right;">July 2019 – August 2023</span>
@@ -46,6 +52,7 @@ Education
   Supervisor: Prof. Subhankar Joardar (Dean & Former HOD) &nbsp;|&nbsp; Project: Object Detection with Few Shot Learning in Low-Computing Devices
 </p>
 <hr/>
+-->
 
 Experience
 ======
